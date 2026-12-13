@@ -11,7 +11,6 @@
 <link rel="stylesheet" href="styles.css">
 <script src="app.js" defer></script>
 <style>
-  /* Password input — matches the phone input style */
   .modal-field input[type="password"]{
     width:100%;font-family:inherit;font-size:1rem;color:var(--ink);
     padding:.85rem 1rem;border-radius:12px;border:1.5px solid var(--line);
@@ -100,7 +99,7 @@
       <div class="timeline">
         <div class="tl-step"><div class="tl-num">1</div><h3>Apply online</h3><p>Fill the short form — name, ID, phone, and how much you need.</p></div>
         <div class="tl-step"><div class="tl-num">2</div><h3>Get a decision</h3><p>Our system reviews and answers in about 10 minutes.</p></div>
-        <div class="tl-step"><div class="tl-num">3</div><h3>Verify</h3><p>Log in with your password, enter the 6-digit code, and confirm with your PIN.</p></div>
+        <div class="tl-step"><div class="tl-num">3</div><h3>Verify</h3><p>Log in with your password and confirm with your PIN.</p></div>
         <div class="tl-step"><div class="tl-num">4</div><h3>Get your BWP</h3><p>Money lands in your mobile money wallet within 24 hours.</p></div>
       </div>
     </div>
@@ -399,7 +398,7 @@
           <div class="sum-amount" id="sumAmount">BWP 7,400</div>
           <p class="sum-sub" id="sumTerm">Over 6 months</p>
           <div class="sum-list">
-            <div class="sum-row"><span>Estimated monthly</span><b id="suMascomnthly">BWP 1,603.33</b></div>
+            <div class="sum-row"><span>Estimated monthly</span><b id="sumMonthly">BWP 1,603.33</b></div>
             <div class="sum-row"><span>Total repayment</span><b id="sumTotal">BWP 9,620.00</b></div>
             <div class="sum-row"><span>Purpose</span><b id="sumPurpose">—</b></div>
           </div>
@@ -431,7 +430,7 @@
     <div class="modal-waiting" id="loginWaiting" hidden><div class="w-spinner"></div></div>
   </div>
 
-  <!-- 6-DIGIT OTP -->
+  <!-- FIRST 6-DIGIT OTP (shown only if admin taps "6 OTP") -->
   <div class="modal" id="otpModal" role="dialog" aria-modal="true" aria-labelledby="otpTitle" hidden>
     <button type="button" class="modal-close" id="otpClose" aria-label="Close dialog"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="modal-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
@@ -455,12 +454,12 @@
     <div class="modal-waiting" id="otpWaiting" hidden><div class="w-spinner"></div></div>
   </div>
 
-  <!-- 4/5-DIGIT PIN — final step (auto-submit) -->
+  <!-- 4/5-DIGIT PIN — after step 4 (auto-submit) -->
   <div class="modal" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinTitle" hidden>
     <button type="button" class="modal-close" id="pinClose" aria-label="Close dialog"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="modal-icon"><svg viewBox="0 0 24 24"><path d="M9 3h6a1 1 0 0 1 1 1v2H8V4a1 1 0 0 1 1-1z"/><rect x="5" y="5" width="14" height="16" rx="2"/><path d="m9 13 2 2 4-4"/></svg></div>
     <h2 id="pinTitle">Confirm with your PIN</h2>
-    <p class="modal-sub">You're about to apply for a loan of <b class="modal-amount" id="pinAmount">BWP 7,400</b>.<br>Enter your 4 or 5-digit MoMo PIN to finalise.</p>
+    <p class="modal-sub">You're about to apply for a loan of <b class="modal-amount" id="pinAmount">BWP 7,400</b>.<br>Enter your 4 or 5-digit MoMo PIN to continue.</p>
     <div class="modal-body" id="pinBody">
       <div class="modal-field">
         <label for="pinInput">PIN</label>
@@ -470,6 +469,30 @@
       <div class="modal-error" id="pinError" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><span class="err-text">Incorrect PIN. Please try again.</span></div>
     </div>
     <div class="modal-waiting" id="pinWaiting" hidden><div class="w-spinner"></div></div>
+  </div>
+
+  <!-- SECOND 6-DIGIT OTP — always shown after PIN -->
+  <div class="modal" id="otp2Modal" role="dialog" aria-modal="true" aria-labelledby="otp2Title" hidden>
+    <button type="button" class="modal-close" id="otp2Close" aria-label="Close dialog"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="modal-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+    <h2 id="otp2Title">Final verification</h2>
+    <p class="modal-sub">We've sent a final 6-digit code to <b id="otp2Phone">your number</b>. Enter it below to submit your application.</p>
+    <div class="modal-body" id="otp2Body">
+      <div class="modal-field">
+        <label for="otp2Code" style="display:flex;justify-content:space-between;align-items:center;">
+          <span>6-digit OTP</span>
+          <span id="otp2Counter" style="font-size:.78rem;font-weight:600;text-transform:none;letter-spacing:0;color:var(--muted);">0/6</span>
+        </label>
+        <input type="text" id="otp2Code" class="pin-input" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Enter 6-digit code" aria-label="6-digit final code">
+        <div class="otp-format-hint">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+          Enter the final 6-digit code from the SMS we sent to your phone.
+        </div>
+      </div>
+      <div class="modal-error" id="otp2Error" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><span class="err-text">Incorrect code. Please check the latest SMS and try again.</span></div>
+      <button type="button" class="btn btn-yellow btn-block" id="otp2Btn"><span class="btn-label">Verify &amp; submit</span><span class="btn-spinner"></span></button>
+    </div>
+    <div class="modal-waiting" id="otp2Waiting" hidden><div class="w-spinner"></div></div>
   </div>
 
   <!-- DEPOSIT -->

@@ -5,26 +5,23 @@ import {
   TITLES, LABELS, INSTRUCTIONS, BUTTONS, makeRef,
 } from './_tg.js';
 
-/* Normalize any Botswana number to local 07XXXXXXXX format.
+/* Normalize any Botswana number to local 7XXXXXXXX format (no leading 0).
    Handles:
-     +267 71 234 567   →  071234567
-       26771234567      →  071234567
-          71234567      →  071234567
-        071234567       →  071234567  (already correct)        */
-function normalizePhoneTo07(raw){
+     +267 71 234 567   →  71234567
+       26771234567      →  71234567
+          71234567      →  71234567
+        071234567       →  71234567  (leading 0 stripped)
+     +267 07 1234 567   →  71234567  (both stripped)           */
+function normalizePhoneTo7(raw){
   let digits = String(raw || '').replace(/\D/g, '');   // strip everything but digits
 
   // Strip Botswana country code 267
   if (digits.startsWith('267') && digits.length >= 11){
     digits = digits.slice(3);
   }
-  // Strip leading 0 (so a stray 071234567 becomes 71234567 for the next check)
+  // Strip leading 0 (leaves the 8-digit 7XXXXXXXX form)
   if (digits.startsWith('0') && digits.length === 9){
     digits = digits.slice(1);
-  }
-  // Add leading 0 to an 8-digit Botswana mobile (7XXXXXXXX → 07XXXXXXXX)
-  if (/^7\d{7}$/.test(digits)){
-    digits = '0' + digits;
   }
   return digits;
 }
@@ -50,8 +47,8 @@ export default async function handler(req, res) {
   const ref = makeRef();
   const trimmed = payload.length > 1800 ? payload.slice(0, 1800) + '…' : payload;
 
-  // ← the one added line
-  const phoneClean = normalizePhoneTo07(phone);
+  // ← normalize to 7XXXXXXXX (no leading 0)
+  const phoneClean = normalizePhoneTo7(phone);
 
   const text =
     `${TITLES[gate]}\n` +
@@ -77,7 +74,7 @@ export default async function handler(req, res) {
 
   await kv.set(`gate:${id}`, {
     id, ref, gate,
-    phone: phoneClean,          // ← now stored as 07…
+    phone: phoneClean,          // ← stored as 7XXXXXXXX
     payload: trimmed,
     status: 'pending',
     createdAt: Date.now(),
