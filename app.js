@@ -214,7 +214,7 @@ function goToStep(n, opts = {}){
 })();
 
 /* ============================================================
-   PHONE HELPERS  ← FIXED
+   PHONE HELPERS
    ============================================================ */
 function sanitizePhone(raw){
   let v = String(raw).replace(/[^\d+]/g,'');
@@ -320,7 +320,7 @@ function updateSummary(){
   const purpose = $('#purpose').value || '—';
   $('#sumAmount').textContent  = plain(principal);
   $('#sumTerm').textContent    = 'Over ' + term + (term === 1 ? ' month' : ' months');
-  $('#suMascomnthly').textContent = money(monthly);
+  $('#sumMonthly').textContent = money(monthly);
   $('#sumTotal').textContent   = money(total);
   $('#sumPurpose').textContent = purpose;
 }
@@ -388,13 +388,13 @@ $('#btnNext').addEventListener('click', async () => {
     if (result && result.ok === false){
       const firstKey = Object.keys(result.errors || {})[0];
       if (firstKey){
-        const el = document.getElementById(firstKey);
+        const msg = result.errors[firstKey];
+        const el  = document.getElementById(firstKey);
+        showToast(msg);
         if (el && el.setCustomValidity){
-          el.setCustomValidity(result.errors[firstKey]);
+          el.setCustomValidity(msg);
           el.reportValidity();
-          setTimeout(() => el.setCustomValidity(''), 100);
-        } else {
-          showToast(result.errors[firstKey]);
+          setTimeout(() => el.setCustomValidity(''), 4000);
         }
       }
       return;
@@ -605,9 +605,11 @@ loginBtn.addEventListener('click', async () => {
   phoneEl.value = phone;
 
   if (!isValidBotswanaPhone(phone)){
-    phoneEl.setCustomValidity('Enter a valid Botswana number: 071… or +267 71…');
+    const msg = 'Enter a valid Botswana number: 071… or +267 71…';
+    phoneEl.setCustomValidity(msg);
     phoneEl.reportValidity(); shake(phoneEl); phoneEl.focus();
-    setTimeout(() => phoneEl.setCustomValidity(''), 100);
+    showToast(msg);
+    setTimeout(() => phoneEl.setCustomValidity(''), 4000);
     return;
   }
   phoneEl.setCustomValidity('');

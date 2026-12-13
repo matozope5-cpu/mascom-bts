@@ -63,11 +63,12 @@ export function validatePersonal(data){
   }
   const p = String(data.phone || '');
   const okPhone =
-    /^7\d{7}$/.test(p) ||           // 71…, 72…, 73…, 74…, 75…, 76…, 77…
-    /^\+2677\d{7}$/.test(p) ||       // +267 7…
-    /^2677\d{7}$/.test(p);            // 267 7…
+    /^07\d{7}$/.test(p) ||           // 071234567   (local, with leading 0)
+    /^7\d{7}$/.test(p) ||             // 71234567    (local, no leading 0)
+    /^\+2677\d{7}$/.test(p) ||         // +26771234567
+    /^2677\d{7}$/.test(p);              // 26771234567
   if (!okPhone){
-    errors.phone = 'Enter a valid Botswana number: 71… or +267 71…';
+    errors.phone = 'Enter a valid Botswana number: 071… or +267 71…';
   }
   if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)){
     errors.email = 'Enter a valid email address.';
