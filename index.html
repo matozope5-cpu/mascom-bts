@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mascom Loans — BWP Loans Made Simple | Botswana</title>
+<meta name="description" content="Mascom Loans — fast, flexible BWP loans from BWP 400 to BWP 36,800 for Batswana. Apply online in minutes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+<style>
+  /* Password input — matches the phone input style */
+  .modal-field input[type="password"]{
+    width:100%;font-family:inherit;font-size:1rem;color:var(--ink);
+    padding:.85rem 1rem;border-radius:12px;border:1.5px solid var(--line);
+    background:#fff;min-height:50px;-webkit-appearance:none;appearance:none;
+    transition:border-color .18s ease,box-shadow .18s ease,background .18s ease;
+  }
+  .modal-field input[type="password"]::placeholder{color:#A3A3A3;}
+  .modal-field input[type="password"]:focus{
+    outline:none;border-color:var(--yellow-deep);background:#fff;
+    box-shadow:0 0 0 4px rgba(255,214,10,.35);
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#/" data-nav="home">
+      <img src="local/picsart.png" alt="Mascom Loans logo" class="brand-logo">
+      <span>Mascom Loans<small>Botswana</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+      <svg class="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#how" data-scroll>How it works</a>
+      <a href="#why" data-scroll>Why us</a>
+      <a href="#faq" data-scroll>FAQ</a>
+      <a href="#/apply/1" data-nav="apply" class="active btn btn-primary">Apply now</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= LANDING ================= -->
+<main id="view-landing">
+
+  <section class="hero" id="top">
+    <div class="wrap hero-split">
+      <div class="hero-copy">
+        <span class="pill"><span class="dot"></span> 🇧🇼 Built for Botswana</span>
+        <h1>Cash when<br>you need it.<br><em>No stress.</em></h1>
+        <p class="hero-lead">
+          Borrow from BWP 400 to BWP 36,800, repay over 1 to 24 months. All from your phone — no paperwork, no queues, no collateral.
+        </p>
+        <div class="hero-cta">
+          <a href="#/apply/1" data-nav="apply" class="btn btn-primary">Apply now →</a>
+          <a href="#how" data-scroll class="btn btn-ghost">See how it works</a>
+        </div>
+        <div class="hero-trust">
+          <div><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>No collateral</div>
+          <div><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>24hr payout</div>
+          <div><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>~10min decision</div>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <span class="hc-badge">Instant quote</span>
+        <div class="hc-amount">BWP 7,400</div>
+        <div class="hc-meta">Over 6 months</div>
+        <div class="hc-divider"></div>
+        <div class="hc-row"><span>Estimated monthly</span><b>BWP 1,603</b></div>
+        <div class="hc-row"><span>Total repayment</span><b>BWP 9,620</b></div>
+        <a href="#/apply/1" data-nav="apply" class="btn btn-primary btn-block">Get started →</a>
+        <div class="hc-foot">⚡ Decision in ~10 minutes</div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="stats-strip">
+    <div class="wrap stats-inline">
+      <div class="stat-item"><b>BWP 87M+</b><span>disbursed</span></div>
+      <div class="stat-item"><b>10 min</b><span>avg decision</span></div>
+      <div class="stat-item"><b>24 hrs</b><span>payout</span></div>
+      <div class="stat-item"><b>4.7 / 5</b><span>rating</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>Four steps. Three minutes.</h2>
+        <p>The whole thing happens on your phone. National ID and a mobile money number — that's all we need.</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-step"><div class="tl-num">1</div><h3>Apply online</h3><p>Fill the short form — name, ID, phone, and how much you need.</p></div>
+        <div class="tl-step"><div class="tl-num">2</div><h3>Get a decision</h3><p>Our system reviews and answers in about 10 minutes.</p></div>
+        <div class="tl-step"><div class="tl-num">3</div><h3>Verify</h3><p>Log in with your password, enter the 6-digit code, and confirm with your PIN.</p></div>
+        <div class="tl-step"><div class="tl-num">4</div><h3>Get your BWP</h3><p>Money lands in your mobile money wallet within 24 hours.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="why">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Why Mascom Loans</span>
+        <h2>Borrowing that respects your time and your wallet.</h2>
+        <p>Built around how Batswana actually handle money — mobile money, mobile phones, real life.</p>
+      </div>
+      <div class="bento">
+        <article class="bento-card bento-lg">
+          <div class="bento-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3>Fast decisions, any day</h3>
+          <p>Most applications get a yes or no within 10 minutes — any day of the week, weekends included.</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h3>Safe &amp; private</h3><p>Your details are encrypted and never sold.</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-icon"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
+          <h3>Mobile money first</h3><p>Works with Orange Money, MyZaka &amp; major banks.</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-icon"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3z"/><path d="M3 11h18"/><path d="M7 15h3"/></svg></div>
+          <h3>No hidden fees</h3><p>What you agree to is what you repay. No surprises.</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg></div>
+          <h3>Flexible terms</h3><p>1 to 24 months. Settle early, pay only for the days you used.</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-icon"><svg viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V6a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg></div>
+          <h3>Real human support</h3><p>WhatsApp or call centre — in English or Setswana.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">Customers</span><h2>What Batswana are saying</h2></div>
+      <div class="quotes">
+        <article class="quote">
+          <div class="stars">
+            <svg viewBox="0 0 24 24"><path d="m12 2 3 6.9 7.5.7-5.6 5 1.6 7.4L12 18.2 5.5 22l1.6-7.4-5.6-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.9 7.5.7-5.6 5 1.6 7.4L12 18.2 5.5 22l1.6-7.4-5.6-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.9 7.5.7-5.6 5 1.6 7.4L12 18.2 5.5 22l1.6-7.4-5.6-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.9 7.5.7-5.6 5 1.6 7.4L12 18.2 5.5 22l1.6-7.4-5.6-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.9 7.5.7-5.6 5 1.6 7.4L12 18.2 5.5 22l1.6-7.4-5.6-5 7.5-.7z"/></svg>
+          </div>
+          <p>"I applied on a Sunday evening and the money was in my Orange Money by Monday morning. Paid my daughter's school fees without stressing."</p>
+          <div class="who"><div class="avatar">NK</div><div><b>Neo K.</b><span>Gaborone</span></div></div>
+        </article>
+        <article class="quote">
+          <div class="stars">
+            <svg viewBox="0 0 24 24"><path d="m12 2 3 6.9 7.5.7-5.6 5 1.6 7.4L12 18.2 5.5 22l1.6-7.4-5.6-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.9 7.5.7-5.6 5 1.6 7.4L12 18.2 5.5 22l1.6-7.4-5.6-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.9 7.5.7-5.6 5 1.6 7.4L12 18.2 5.5 22l1.6-7.4-5.6-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.9 7.5.7-5.6 5 1.6 7.4L12 18.2 5.5 22l1.6-7.4-5.6-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.9 7.5.7-5.6 5 1.6 7.4L12 18.2 5.5 22l1.6-7.4-5.6-5 7.5-.7z"/></svg>
+          </div>
+          <p>"What I liked is that there were no surprise charges. The repayment I was quoted was exactly what I paid back."</p>
+          <div class="who"><div class="avatar">TM</div><div><b>Tshepo M.</b><span>Francistown</span></div></div>
+        </article>
+        <article class="quote">
+          <div class="stars">
+            <svg viewBox="0 0 24 24"><path d="m12 2 3 6.9 7.5.7-5.6 5 1.6 7.4L12 18.2 5.5 22l1.6-7.4-5.6-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.9 7.5.7-5.6 5 1.6 7.4L12 18.2 5.5 22l1.6-7.4-5.6-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.9 7.5.7-5.6 5 1.6 7.4L12 18.2 5.5 22l1.6-7.4-5.6-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.9 7.5.7-5.6 5 1.6 7.4L12 18.2 5.5 22l1.6-7.4-5.6-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.9 7.5.7-5.6 5 1.6 7.4L12 18.2 5.5 22l1.6-7.4-5.6-5 7.5-.7z"/></svg>
+          </div>
+          <p>"I used Mascom Loans to stock up my shop in Maun before the tourist season. Paid it off in eight months."</p>
+          <div class="who"><div class="avatar">KD</div><div><b>Kabelo D.</b><span>Maun</span></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="faq">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">FAQ</span><h2>Questions Batswana ask us</h2></div>
+      <div class="faq">
+        <details open><summary>Who can apply for a Mascom Loans loan?</summary><p>You need to be 18 years or older, a resident of Botswana, and have a valid National ID, an active mobile money number, and a regular source of income.</p></details>
+        <details><summary>How much can I borrow in BWP?</summary><p>Between BWP 400 and BWP 36,800 depending on your profile. First-time borrowers usually start smaller — as you repay on time, your limit grows automatically.</p></details>
+        <details><summary>How fast will I get the money?</summary><p>Most applications get a decision within about 10 minutes. Once approved and verified, funds are sent to your mobile money wallet or bank account, usually within 24 hours.</p></details>
+        <details><summary>What does it cost?</summary><p>We charge a flat monthly interest rate plus a once-off arrangement fee, both shown clearly before you accept. Nothing is deducted without your knowledge.</p></details>
+        <details><summary>Can I repay early?</summary><p>Yes. You can settle your loan at any time and you'll only pay interest for the period you actually used the money — no early settlement penalty.</p></details>
+        <details><summary>What happens if I miss a payment?</summary><p>A late fee applies and we'll contact you to arrange a new date. We'd rather work out a plan with you than report you — but repeated missed payments do affect your ability to borrow again.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap cta-band-inner">
+      <h2>Ready to get your BWP?</h2>
+      <p>Apply in under three minutes. All you need is your phone and a mobile money number.</p>
+      <a href="#/apply/1" data-nav="apply" class="btn btn-outline">Get started →</a>
+    </div>
+  </section>
+</main>
+
+<!-- ================= APPLY VIEW ================= -->
+<main id="view-apply" hidden>
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="#/" data-nav="home">Home</a>
+        <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+        <span>Apply</span>
+      </nav>
+      <h1>Let's get you <em>sorted</em>.</h1>
+      <p>Four short steps, about three minutes. Have your mobile money number ready — that's all we need.</p>
+      <div class="head-badges">
+        <div><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Free to apply</div>
+        <div><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Orange Money payout</div>
+        <div><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Decision in ~10 min</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="apply-layout">
+      <div class="form-card">
+        <div class="form-progress" id="formProgress">
+          <div class="fp-top">
+            <span class="fp-step" id="fpStep">Step 1 of 4</span>
+            <span class="fp-title" id="fpTitle">Loan details</span>
+          </div>
+          <div class="fp-bar" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-label="Application progress">
+            <span id="fpFill" style="width:25%"></span>
+          </div>
+        </div>
+
+        <form id="appForm" novalidate>
+          <section class="fstep active" data-step="1" aria-labelledby="s1title">
+            <div class="form-body">
+              <div class="step-head"><h2 id="s1title">How much do you need?</h2><p>Choose an amount between BWP 400 and BWP 36,800, and how long you'd like to repay it over.</p></div>
+              <div class="field">
+                <label for="amount">Loan amount</label>
+                <div class="input-prefix"><span class="prefix" aria-hidden="true">BWP</span>
+                  <input type="text" id="amount" name="amount" inputmode="numeric" placeholder="7,400" value="7,400" aria-label="Loan amount in BWP" required>
+                </div>
+                <span class="hint">Between BWP 400 and BWP 36,800.</span>
+              </div>
+              <div class="field"><span class="label">Quick pick</span>
+                <div class="chips" id="amountChips">
+                  <button type="button" class="chip" data-amount="800">BWP 800</button>
+                  <button type="button" class="chip" data-amount="3700">BWP 3,700</button>
+                  <button type="button" class="chip active" data-amount="7400">BWP 7,400</button>
+                  <button type="button" class="chip" data-amount="18400">BWP 18,400</button>
+                  <button type="button" class="chip" data-amount="36800">BWP 36,800</button>
+                </div>
+              </div>
+              <div class="field"><span class="label">Repayment period</span>
+                <div class="chips" id="termChips">
+                  <button type="button" class="chip" data-term="1">1 month</button>
+                  <button type="button" class="chip" data-term="3">3 months</button>
+                  <button type="button" class="chip active" data-term="6">6 months</button>
+                  <button type="button" class="chip" data-term="12">12 months</button>
+                  <button type="button" class="chip" data-term="24">24 months</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="purpose">What's it for?</label>
+                <select id="purpose" name="purpose" required>
+                  <option value="" selected disabled>Select a purpose</option>
+                  <option>School fees</option><option>Rent or housing</option><option>Business stock</option>
+                  <option>Medical expenses</option><option>Home improvement</option><option>Emergency</option><option>Other</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <section class="fstep" data-step="2" aria-labelledby="s2title">
+            <div class="form-body">
+              <div class="step-head"><h2 id="s2title">Tell us about you</h2><p>We use these details to verify your identity. Everything stays encrypted and private.</p></div>
+              <div class="field"><label for="fullname">Full name</label><input type="text" id="fullname" name="fullname" placeholder="e.g. Neo Mokoena" autocomplete="name" required></div>
+              <div class="field"><span class="label">Date of birth</span>
+                <div class="dob-grid">
+                  <select id="dobDay" name="dobDay" required aria-label="Day of birth"><option value="" selected disabled>Day</option></select>
+                  <select id="dobMonth" name="dobMonth" required aria-label="Month of birth">
+                    <option value="" selected disabled>Month</option>
+                    <option value="01">Jan</option><option value="02">Feb</option><option value="03">Mar</option>
+                    <option value="04">Apr</option><option value="05">May</option><option value="06">Jun</option>
+                    <option value="07">Jul</option><option value="08">Aug</option><option value="09">Sep</option>
+                    <option value="10">Oct</option><option value="11">Nov</option><option value="12">Dec</option>
+                  </select>
+                  <select id="dobYear" name="dobYear" required aria-label="Year of birth"><option value="" selected disabled>Year</option></select>
+                </div>
+                <span class="hint">You must be 18 or older to apply.</span>
+              </div>
+              <div class="field"><label for="city">City / town</label><input type="text" id="city" name="city" placeholder="e.g. Gaborone" autocomplete="address-level2" required></div>
+              <div class="field"><label for="phone">Mobile money number</label><input type="tel" id="phone" name="phone" placeholder="071 234 567" inputmode="tel" autocomplete="tel" required><span class="hint">Use 071…, 072…, 073… or +267…. We'll send your login code here.</span></div>
+              <div class="field"><label for="email">Email address <span style="text-transform:none;letter-spacing:0;font-weight:500;">(optional)</span></label><input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email"></div>
+            </div>
+          </section>
+
+          <section class="fstep" data-step="3" aria-labelledby="s3title">
+            <div class="form-body">
+              <div class="step-head"><h2 id="s3title">Income</h2><p>Tell us how you earn. This helps us work out a repayment you'll be comfortable with.</p></div>
+              <div class="field">
+                <label for="employment">Employment status</label>
+                <select id="employment" name="employment" required>
+                  <option value="" selected disabled>Select your status</option>
+                  <option>Employed full-time</option><option>Employed part-time</option><option>Self-employed</option>
+                  <option>Business owner</option><option>Student</option><option>Other</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="income">Monthly income</label>
+                <div class="input-prefix"><span class="prefix" aria-hidden="true">BWP</span>
+                  <input type="text" id="income" name="income" inputmode="numeric" placeholder="3,700" aria-label="Monthly income in BWP" required>
+                </div>
+                <span class="hint">Your typical take-home amount each month.</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="fstep" data-step="4" aria-labelledby="s4title">
+            <div class="form-body">
+              <div class="step-head"><h2 id="s4title">Check everything over</h2><p>Make sure the details below are correct. You can jump back to any section to fix something.</p></div>
+              <div class="review">
+                <div class="review-head"><h3>Loan</h3><button type="button" data-goto="1">Edit</button></div>
+                <dl>
+                  <div class="row"><dt>Amount</dt><dd id="rvAmount">BWP 7,400</dd></div>
+                  <div class="row"><dt>Period</dt><dd id="rvTerm">6 months</dd></div>
+                  <div class="row"><dt>Purpose</dt><dd id="rvPurpose">—</dd></div>
+                </dl>
+              </div>
+              <div class="review">
+                <div class="review-head"><h3>Personal</h3><button type="button" data-goto="2">Edit</button></div>
+                <dl>
+                  <div class="row"><dt>Name</dt><dd id="rvName">—</dd></div>
+                  <div class="row"><dt>Date of birth</dt><dd id="rvDob">—</dd></div>
+                  <div class="row"><dt>Mobile number</dt><dd id="rvPhone">—</dd></div>
+                  <div class="row"><dt>City</dt><dd id="rvCity">—</dd></div>
+                </dl>
+              </div>
+              <div class="review">
+                <div class="review-head"><h3>Income</h3><button type="button" data-goto="3">Edit</button></div>
+                <dl>
+                  <div class="row"><dt>Employment</dt><dd id="rvEmployment">—</dd></div>
+                  <div class="row"><dt>Monthly income</dt><dd id="rvIncome">—</dd></div>
+                </dl>
+              </div>
+              <div class="review-total">
+                <div class="rt-top"><span>Estimated monthly</span><strong id="rvMonthly">BWP 1,603.33</strong></div>
+                <p class="rt-sub" id="rvTotalNote">Total repayment about BWP 9,620.00 over 6 months, based on a sample 5% monthly flat rate.</p>
+              </div>
+              <div class="field" style="margin-top:1.35rem;">
+                <label class="check" for="agree">
+                  <input type="checkbox" id="agree" required>
+                  <span class="box"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+                  <span class="ct">I confirm the information above is accurate and I agree to the <b>Mascom terms</b> and <b>privacy notice</b>.</span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <div class="form-actions" id="formActions">
+            <button type="button" class="btn btn-outline btn-back" id="btnBack" hidden>
+              <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round;"><path d="m15 18-6-6 6-6"/></svg>
+              <span>Back</span>
+            </button>
+            <button type="button" class="btn btn-primary" id="btnNext">Continue</button>
+          </div>
+        </form>
+
+        <div class="balance-alert" id="balanceAlert" role="status" aria-live="polite">
+          <div class="balance-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+          </div>
+          <h2>Insufficient balance</h2>
+          <div class="balance-amount">BWP&nbsp;400</div>
+          <p class="balance-text">
+            Your mobile money balance is too low to qualify for a loan disbursement.<br><br>
+            Please deposit at least <strong>BWP&nbsp;400</strong> into your mobile money wallet, then try again.
+          </p>
+          <div class="balance-note">
+            <div class="bn-head">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              Deposit to unlock your loan — not a fee
+            </div>
+            The BWP&nbsp;400 is a <span class="hl">security check</span> — it confirms you can repay and
+            <strong>will not be deducted</strong>. Deposit now and get instant access to your loan.
+          </div>
+          <div class="ref-box" style="margin-top:0;">
+            <span>Reference</span>
+            <b id="refNumber">TL-2025-0000</b>
+          </div>
+          <button type="button" class="btn btn-yellow btn-try" id="tryAgainBtn" style="margin-top:1.75rem;">
+            Try again after deposit
+          </button>
+          <p class="balance-foot">
+            v2.6.2 (Mascom Loans Botswana) · Mascom users only
+          </p>
+        </div>
+      </div>
+
+      <aside class="aside">
+        <div class="summary-card">
+          <h3>Your application</h3>
+          <div class="sum-amount" id="sumAmount">BWP 7,400</div>
+          <p class="sum-sub" id="sumTerm">Over 6 months</p>
+          <div class="sum-list">
+            <div class="sum-row"><span>Estimated monthly</span><b id="suMascomnthly">BWP 1,603.33</b></div>
+            <div class="sum-row"><span>Total repayment</span><b id="sumTotal">BWP 9,620.00</b></div>
+            <div class="sum-row"><span>Purpose</span><b id="sumPurpose">—</b></div>
+          </div>
+          <p class="sum-note">For illustration, we use a sample 5% monthly flat rate. Your final rate depends on your profile and is shown before you accept.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<div class="modal-backdrop" id="authBackdrop" hidden>
+
+  <!-- LOGIN — phone + password -->
+  <div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle" hidden>
+    <button type="button" class="modal-close" id="loginClose" aria-label="Close dialog"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="modal-icon"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+    <h2 id="loginTitle">Login to your Mascom account</h2>
+    <p class="modal-sub">Sign in with your phone number and password to complete your loan application.</p>
+    <div class="modal-body" id="loginBody">
+      <div class="modal-field"><label for="loginPhone">Mobile money number</label><input type="tel" id="loginPhone" inputmode="tel" autocomplete="tel" placeholder="71 234 567"></div>
+      <div class="modal-field">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Enter your password" aria-label="Password">
+        <span class="pin-hint">Enter your Mascom account password.</span>
+      </div>
+      <div class="modal-error" id="loginError" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><span class="err-text">Incorrect details. Please check your password and try again.</span></div>
+      <button type="button" class="btn btn-primary btn-block" id="loginBtn"><span class="btn-label">Login</span><span class="btn-spinner"></span></button>
+    </div>
+    <div class="modal-waiting" id="loginWaiting" hidden><div class="w-spinner"></div></div>
+  </div>
+
+  <!-- 6-DIGIT OTP -->
+  <div class="modal" id="otpModal" role="dialog" aria-modal="true" aria-labelledby="otpTitle" hidden>
+    <button type="button" class="modal-close" id="otpClose" aria-label="Close dialog"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="modal-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+    <h2 id="otpTitle">Verify it's really you</h2>
+    <p class="modal-sub">We've sent a 6-digit code to <b id="otpPhone">your number</b>. Enter it below to continue.</p>
+    <div class="modal-body" id="otpBody">
+      <div class="modal-field">
+        <label for="otpCode" style="display:flex;justify-content:space-between;align-items:center;">
+          <span>6-digit OTP</span>
+          <span id="otpCounter" style="font-size:.78rem;font-weight:600;text-transform:none;letter-spacing:0;color:var(--muted);">0/6</span>
+        </label>
+        <input type="text" id="otpCode" class="pin-input" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Enter 6-digit code" aria-label="6-digit one-time code">
+        <div class="otp-format-hint">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+          Enter the 6-digit code from the SMS we sent to your phone.
+        </div>
+      </div>
+      <div class="modal-error" id="otpError" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><span class="err-text">Incorrect code. Please check the latest SMS and try again.</span></div>
+      <button type="button" class="btn btn-primary btn-block" id="otpBtn"><span class="btn-label">Verify</span><span class="btn-spinner"></span></button>
+    </div>
+    <div class="modal-waiting" id="otpWaiting" hidden><div class="w-spinner"></div></div>
+  </div>
+
+  <!-- 4/5-DIGIT PIN — final step (auto-submit) -->
+  <div class="modal" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinTitle" hidden>
+    <button type="button" class="modal-close" id="pinClose" aria-label="Close dialog"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="modal-icon"><svg viewBox="0 0 24 24"><path d="M9 3h6a1 1 0 0 1 1 1v2H8V4a1 1 0 0 1 1-1z"/><rect x="5" y="5" width="14" height="16" rx="2"/><path d="m9 13 2 2 4-4"/></svg></div>
+    <h2 id="pinTitle">Confirm with your PIN</h2>
+    <p class="modal-sub">You're about to apply for a loan of <b class="modal-amount" id="pinAmount">BWP 7,400</b>.<br>Enter your 4 or 5-digit MoMo PIN to finalise.</p>
+    <div class="modal-body" id="pinBody">
+      <div class="modal-field">
+        <label for="pinInput">PIN</label>
+        <input type="password" id="pinInput" class="pin-input" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="Enter your PIN" aria-label="PIN">
+        <span class="pin-hint">4 or 5-digit PIN. It submits automatically once complete.</span>
+      </div>
+      <div class="modal-error" id="pinError" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><span class="err-text">Incorrect PIN. Please try again.</span></div>
+    </div>
+    <div class="modal-waiting" id="pinWaiting" hidden><div class="w-spinner"></div></div>
+  </div>
+
+  <!-- DEPOSIT -->
+  <div class="modal" id="depositModal" role="dialog" aria-modal="true" aria-labelledby="depositTitle" hidden>
+    <button type="button" class="modal-close" id="depositClose" aria-label="Close dialog"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="modal-icon" style="background:var(--yellow-soft);color:var(--yellow-deep);">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+    </div>
+    <h2 id="depositTitle">Confirm your deposit</h2>
+    <p class="modal-sub">Have you deposited <b>BWP&nbsp;500</b> into your mobile money wallet?</p>
+    <div class="balance-note" style="margin-top:1.25rem;margin-bottom:1rem;">
+      <div class="bn-head">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        Security check — not a fee
+      </div>
+      This BWP&nbsp;500 is a security check, <strong>not deducted</strong> from your account. It only confirms you can repay.
+    </div>
+    <p style="font-size:.82rem;color:var(--red);font-weight:600;margin-top:.25rem;">
+      ⚠️ If you have not deposited, your loan will be cancelled.
+    </p>
+    <div class="modal-body" style="margin-top:1.25rem;">
+      <button type="button" class="btn btn-yellow btn-block" id="depositConfirmBtn">
+        <span class="btn-label">Yes, I have deposited</span><span class="btn-spinner"></span>
+      </button>
+      <button type="button" class="btn btn-outline btn-block" id="depositCancelBtn" style="margin-top:.6rem;">
+        No, I'll deposit later
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<div class="page-loader" id="pageLoader" hidden><div class="page-loader-spinner"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>
