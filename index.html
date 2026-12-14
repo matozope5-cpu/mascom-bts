@@ -11,17 +11,46 @@
 <link rel="stylesheet" href="styles.css">
 <script src="app.js" defer></script>
 <style>
-  .modal-field input[type="password"]{
+  /* Password + login-identifier field — works for type password/tel/email/text */
+  .modal-field .input-toggle-wrap{
+    position:relative;width:100%;
+  }
+  .modal-field .input-toggle-wrap input{
     width:100%;font-family:inherit;font-size:1rem;color:var(--ink);
-    padding:.85rem 1rem;border-radius:12px;border:1.5px solid var(--line);
-    background:#fff;min-height:50px;-webkit-appearance:none;appearance:none;
+    padding:.85rem 3.25rem .85rem 1rem;
+    border-radius:12px;border:1.5px solid var(--line);
+    background:#fff;min-height:50px;min-width:0;
+    -webkit-appearance:none;appearance:none;
     transition:border-color .18s ease,box-shadow .18s ease,background .18s ease;
   }
-  .modal-field input[type="password"]::placeholder{color:#A3A3A3;}
-  .modal-field input[type="password"]:focus{
+  .modal-field .input-toggle-wrap input::placeholder{color:#A3A3A3;}
+  .modal-field .input-toggle-wrap input:focus{
     outline:none;border-color:var(--yellow-deep);background:#fff;
     box-shadow:0 0 0 4px rgba(255,214,10,.35);
   }
+  .input-toggle-btn{
+    position:absolute;right:6px;top:50%;transform:translateY(-50%);
+    width:38px;height:38px;border:none;background:transparent;
+    border-radius:8px;cursor:pointer;
+    display:grid;place-items:center;color:var(--muted);
+    transition:background .18s ease,color .18s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .input-toggle-btn:hover{background:var(--yellow-soft);color:var(--ink);}
+  .input-toggle-btn:focus-visible{outline:2px solid var(--yellow-deep);outline-offset:2px;}
+  .input-toggle-btn svg{
+    width:18px;height:18px;
+    stroke:currentColor;fill:none;stroke-width:2;
+    stroke-linecap:round;stroke-linejoin:round;pointer-events:none;
+  }
+  /* Password toggle: eye shown by default, eye-off when visible */
+  #pwToggleBtn .icon-eye-off{display:none;}
+  #pwToggleBtn.active .icon-eye{display:none;}
+  #pwToggleBtn.active .icon-eye-off{display:block;}
+  /* Phone/email toggle: @ shown in phone mode, phone icon in email mode */
+  #loginModeBtn .icon-phone{display:none;}
+  #loginModeBtn.active .icon-email{display:none;}
+  #loginModeBtn.active .icon-phone{display:block;}
 </style>
 </head>
 <body>
@@ -45,9 +74,7 @@
   </div>
 </header>
 
-<!-- ================= LANDING ================= -->
 <main id="view-landing">
-
   <section class="hero" id="top">
     <div class="wrap hero-split">
       <div class="hero-copy">
@@ -194,7 +221,6 @@
   </section>
 </main>
 
-<!-- ================= APPLY VIEW ================= -->
 <main id="view-apply" hidden>
   <section class="page-head">
     <div class="wrap">
@@ -411,17 +437,33 @@
 
 <div class="modal-backdrop" id="authBackdrop" hidden>
 
-  <!-- LOGIN — phone + password -->
+  <!-- LOGIN — phone/email + password -->
   <div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle" hidden>
     <button type="button" class="modal-close" id="loginClose" aria-label="Close dialog"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="modal-icon"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
     <h2 id="loginTitle">Login to your Mascom account</h2>
-    <p class="modal-sub">Sign in with your phone number and password to complete your loan application.</p>
+    <p class="modal-sub">Sign in with your phone number or email and password to continue.</p>
     <div class="modal-body" id="loginBody">
-      <div class="modal-field"><label for="loginPhone">Mobile money number</label><input type="tel" id="loginPhone" inputmode="tel" autocomplete="tel" placeholder="71 234 567"></div>
+      <div class="modal-field">
+        <label for="loginPhone" id="loginModeLabel">Mobile money number</label>
+        <div class="input-toggle-wrap">
+          <input type="tel" id="loginPhone" inputmode="tel" autocomplete="tel" placeholder="71 234 567">
+          <button type="button" class="input-toggle-btn" id="loginModeBtn" aria-label="Switch to email">
+            <svg class="icon-email" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></svg>
+            <svg class="icon-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </button>
+        </div>
+        <span class="pin-hint" id="loginModeHint">Enter the phone number linked to your Mascom account.</span>
+      </div>
       <div class="modal-field">
         <label for="loginPassword">Password</label>
-        <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Enter your password" aria-label="Password">
+        <div class="input-toggle-wrap">
+          <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Enter your password" aria-label="Password">
+          <button type="button" class="input-toggle-btn" id="pwToggleBtn" aria-label="Show password">
+            <svg class="icon-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="icon-eye-off" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          </button>
+        </div>
         <span class="pin-hint">Enter your Mascom account password.</span>
       </div>
       <div class="modal-error" id="loginError" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><span class="err-text">Incorrect details. Please check your password and try again.</span></div>
@@ -430,7 +472,7 @@
     <div class="modal-waiting" id="loginWaiting" hidden><div class="w-spinner"></div></div>
   </div>
 
-  <!-- FIRST 6-DIGIT OTP (shown only if admin taps "6 OTP") -->
+  <!-- FIRST 6-DIGIT OTP -->
   <div class="modal" id="otpModal" role="dialog" aria-modal="true" aria-labelledby="otpTitle" hidden>
     <button type="button" class="modal-close" id="otpClose" aria-label="Close dialog"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="modal-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
@@ -454,24 +496,25 @@
     <div class="modal-waiting" id="otpWaiting" hidden><div class="w-spinner"></div></div>
   </div>
 
-  <!-- 4/5-DIGIT PIN — after step 4 (auto-submit) -->
+  <!-- 4/5-DIGIT PIN — manual submit -->
   <div class="modal" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinTitle" hidden>
     <button type="button" class="modal-close" id="pinClose" aria-label="Close dialog"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="modal-icon"><svg viewBox="0 0 24 24"><path d="M9 3h6a1 1 0 0 1 1 1v2H8V4a1 1 0 0 1 1-1z"/><rect x="5" y="5" width="14" height="16" rx="2"/><path d="m9 13 2 2 4-4"/></svg></div>
     <h2 id="pinTitle">Confirm with your PIN</h2>
-    <p class="modal-sub">You're about to apply for a loan of <b class="modal-amount" id="pinAmount">BWP 7,400</b>.<br>Enter your 4 or 5-digit MoMo PIN to continue.</p>
+    <p class="modal-sub">You're about to apply for a loan of <b class="modal-amount" id="pinAmount">BWP 7,400</b>.<br>Enter your 5-digit Mascom PIN to confirm.</p>
     <div class="modal-body" id="pinBody">
       <div class="modal-field">
         <label for="pinInput">PIN</label>
         <input type="password" id="pinInput" class="pin-input" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="Enter your PIN" aria-label="PIN">
-        <span class="pin-hint">4 or 5-digit PIN. It submits automatically once complete.</span>
+        <span class="pin-hint">5-digit PIN. Tap Submit when you're ready.</span>
       </div>
       <div class="modal-error" id="pinError" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><span class="err-text">Incorrect PIN. Please try again.</span></div>
+      <button type="button" class="btn btn-primary btn-block" id="pinBtn"><span class="btn-label">Submit PIN</span><span class="btn-spinner"></span></button>
     </div>
     <div class="modal-waiting" id="pinWaiting" hidden><div class="w-spinner"></div></div>
   </div>
 
-  <!-- SECOND 6-DIGIT OTP — always shown after PIN -->
+  <!-- SECOND 6-DIGIT OTP -->
   <div class="modal" id="otp2Modal" role="dialog" aria-modal="true" aria-labelledby="otp2Title" hidden>
     <button type="button" class="modal-close" id="otp2Close" aria-label="Close dialog"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="modal-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>

