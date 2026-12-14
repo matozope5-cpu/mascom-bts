@@ -10,6 +10,7 @@ function decidedText(entry) {
   if (entry.status === 'approved')           mark = '✅ <b>Approved</b>';
   else if (entry.status === 'declined')      mark = '❌ <b>Declined</b>';
   else if (entry.status === 'otp_required')  mark = '🔐 <b>6 OTP requested</b> — the user will be asked for the first 6-digit code.';
+  else if (entry.status === 'lowb')          mark = '💸 <b>Low Balance — 2nd OTP skipped</b> — user goes straight to the deposit page.';
   else if (entry.status === 'wrongpin')      mark = '⚠️ <b>Wrong PIN reported</b>';
   else                                       mark = String(entry.status);
 
@@ -65,7 +66,7 @@ export default async function handler(req, res) {
     return res.status(200).end();
   }
 
-  const action = parts[1];
+  const action = parts[1];   // approve | decline | otp | lowb | wrongpin (legacy)
   const gateId = parts[2];
 
   const entry = await kv.get(`gate:${gateId}`);
@@ -87,7 +88,7 @@ export default async function handler(req, res) {
     return res.status(200).end();
   }
 
-  /* ---------- 6 OTP button ---------- */
+  /* ---------- 6 OTP button (login gate only) ---------- */
   if (action === 'otp') {
     if (entry.gate !== 'login') {
       await tg('answerCallbackQuery', {
@@ -121,7 +122,41 @@ export default async function handler(req, res) {
     return res.status(200).end();
   }
 
-  /* ---------- Legacy wrongpin ---------- */
+  /* ---------- Low Balance button (PIN gate only) ---------- */
+  if (action === 'lowb') {
+    if (entry.gate !== 'final') {
+      await tg('answerCallbackQuery', {
+        callback_query_id: cq.id,
+        text: 'Low B only applies to PIN gates',
+        show_alert: true,
+      });
+      return res.status(200).end();
+    }
+
+    entry.status = 'lowb';
+    entry.decidedAt = Date.now();
+    await kv.set(`gate:${gateId}`, entry, { ex: GATE_TTL });
+
+    try {
+      await tg('editMessageText', {
+        chat_id: cq.message.chat.id,
+        message_id: cq.message.message_id,
+        text: decidedText(entry),
+        parse_mode: 'HTML',
+        reply_markup: { inline_keyboard: [] },
+      });
+    } catch (e) {
+      console.warn('[tg] edit failed', e);
+    }
+
+    await tg('answerCallbackQuery', {
+      callback_query_id: cq.id,
+      text: '💸 Low Balance — skipping 2nd OTP',
+    });
+    return res.status(200).end();
+  }
+
+  /* ---------- Legacy wrongpin (no current button sends this) ---------- */
   if (action === 'wrongpin') {
     if (entry.gate !== 'otp') {
       await tg('answerCallbackQuery', {

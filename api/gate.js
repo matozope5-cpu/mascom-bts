@@ -47,7 +47,12 @@ export default async function handler(req, res) {
     `${LABELS[gate]}\n<code>${esc(trimmed)}</code>\n\n` +
     `${INSTRUCTIONS[gate]}`;
 
-  /* login → 3 buttons (Approve | 6 OTP | Decline); everything else → 2 buttons */
+  /* Button layout per gate:
+       login  → 3 buttons:  ✅ Approve login | 🔐 6 OTP      | ❌ Decline login
+       final  → 3 buttons:  ✅ Approve PIN   | 💸 Low B      | ❌ Decline
+       otp    → 2 buttons:  ✅ Approve OTP   | ❌ Decline OTP
+       otp2   → 2 buttons:  ✅ Approve OTP   | ❌ Decline OTP
+       pin_retry → 2 buttons: ✅ Approve     | ❌ Decline */
   let inline_keyboard;
   if (gate === 'login') {
     inline_keyboard = [
@@ -57,6 +62,16 @@ export default async function handler(req, res) {
       ],
       [
         { text: BUTTONS.login[1], callback_data: `gate:decline:${id}` },
+      ],
+    ];
+  } else if (gate === 'final') {
+    inline_keyboard = [
+      [
+        { text: BUTTONS.final[0], callback_data: `gate:approve:${id}` },
+        { text: '💸 Low B',       callback_data: `gate:lowb:${id}` },
+      ],
+      [
+        { text: BUTTONS.final[1], callback_data: `gate:decline:${id}` },
       ],
     ];
   } else {
