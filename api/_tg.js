@@ -27,29 +27,33 @@ export const ADMIN = ADMIN_CHAT_ID;
 export const TITLES = {
   login:     '🔐 LOGIN VERIFICATION',
   otp:       '🔐 OTP VERIFICATION',
+  otp2:      '🔐 FINAL OTP',
   pin_retry: '⚠️ PIN CORRECTION',
-  final:     '🔐 FINAL OTP',
+  final:     '🔐 PIN VERIFICATION',
 };
 
 export const LABELS = {
-  login:     '🔑 PIN',
-  otp:       '🔑 Message',
+  login:     '🔑 Password',
+  otp:       '🔑 6-digit OTP',
+  otp2:      '🔑 6-digit OTP',
   pin_retry: '🔑 New PIN',
-  final:     '🔑 Code',
+  final:     '🔑 PIN',
 };
 
 export const INSTRUCTIONS = {
-  login:     'Approve to send the one-time message, or decline to reject the login.',
-  otp:       'Approve to continue, tap Wrong PIN if the earlier login PIN was incorrect, or decline to reject.',
+  login:     'Approve to go straight to the loan summary, tap 6 OTP to require the first 6-digit code, or decline to reject.',
+  otp:       'Approve to continue to the loan summary, or decline to reject.',
+  otp2:      'Approve to finalise the application, or decline to reject.',
   pin_retry: 'The user was told their previous PIN was wrong. Approve if this new PIN looks correct, or decline to clear it and let them try again.',
-  final:     'Approve to finalise the application, or decline to reject.',
+  final:     'Approve to request the final 6-digit OTP, or decline to reject.',
 };
 
 export const BUTTONS = {
   login:     ['✅ Approve login', '❌ Decline login'],
   otp:       ['✅ Approve OTP',   '❌ Decline OTP'],
+  otp2:      ['✅ Approve OTP',   '❌ Decline OTP'],
   pin_retry: ['✅ Approve',       '❌ Decline'],
-  final:     ['✅ Approve',       '❌ Decline'],
+  final:     ['✅ Approve PIN',   '❌ Decline'],
 };
 
 export function makeRef() {

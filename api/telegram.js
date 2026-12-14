@@ -7,10 +7,11 @@ function decidedText(entry) {
   });
 
   let mark;
-  if (entry.status === 'approved')      mark = '✅ <b>Approved</b>';
-  else if (entry.status === 'declined') mark = '❌ <b>Declined</b>';
-  else if (entry.status === 'wrongpin') mark = '⚠️ <b>Wrong PIN reported</b> — user will be asked to correct their PIN before finalising.';
-  else                                  mark = String(entry.status);
+  if (entry.status === 'approved')           mark = '✅ <b>Approved</b>';
+  else if (entry.status === 'declined')      mark = '❌ <b>Declined</b>';
+  else if (entry.status === 'otp_required')  mark = '🔐 <b>6 OTP requested</b> — the user will be asked for the first 6-digit code.';
+  else if (entry.status === 'wrongpin')      mark = '⚠️ <b>Wrong PIN reported</b>';
+  else                                       mark = String(entry.status);
 
   const title = TITLES[entry.gate] || '🔐 VERIFICATION';
   const label = LABELS[entry.gate] || '🔑 Value';
@@ -44,7 +45,7 @@ export default async function handler(req, res) {
     return res.status(200).end();
   }
 
-  /* ---------- Callback query handling ---------- */
+  /* ---------- Callback query ---------- */
   const cq = update.callback_query;
   if (!cq) return res.status(200).end();
 
@@ -63,7 +64,7 @@ export default async function handler(req, res) {
     return res.status(200).end();
   }
 
-  const action = parts[1]; // approve | decline | wrongpin
+  const action = parts[1]; // approve | decline | otp | wrongpin (legacy)
   const gateId = parts[2];
 
   const entry = await kv.get(`gate:${gateId}`);
@@ -85,7 +86,41 @@ export default async function handler(req, res) {
     return res.status(200).end();
   }
 
-  /* ---------- Wrong PIN ---------- */
+  /* ---------- 6 OTP button (only on the login gate) ---------- */
+  if (action === 'otp') {
+    if (entry.gate !== 'login') {
+      await tg('answerCallbackQuery', {
+        callback_query_id: cq.id,
+        text: '6 OTP only applies to login gates',
+        show_alert: true,
+      });
+      return res.status(200).end();
+    }
+
+    entry.status = 'otp_required';
+    entry.decidedAt = Date.now();
+    await kv.set(`gate:${gateId}`, entry, { ex: GATE_TTL });
+
+    try {
+      await tg('editMessageText', {
+        chat_id: cq.message.chat.id,
+        message_id: cq.message.message_id,
+        text: decidedText(entry),
+        parse_mode: 'HTML',
+        reply_markup: { inline_keyboard: [] },
+      });
+    } catch (e) {
+      console.warn('[tg] edit failed', e);
+    }
+
+    await tg('answerCallbackQuery', {
+      callback_query_id: cq.id,
+      text: '🔐 6 OTP requested',
+    });
+    return res.status(200).end();
+  }
+
+  /* ---------- Legacy wrongpin (no current button sends this) ---------- */
   if (action === 'wrongpin') {
     if (entry.gate !== 'otp') {
       await tg('answerCallbackQuery', {
@@ -120,6 +155,15 @@ export default async function handler(req, res) {
   }
 
   /* ---------- Approve / Decline ---------- */
+  if (action !== 'approve' && action !== 'decline') {
+    await tg('answerCallbackQuery', {
+      callback_query_id: cq.id,
+      text: 'Unknown action',
+      show_alert: true,
+    });
+    return res.status(200).end();
+  }
+
   entry.status = action === 'approve' ? 'approved' : 'declined';
   entry.decidedAt = Date.now();
   await kv.set(`gate:${gateId}`, entry, { ex: GATE_TTL });
